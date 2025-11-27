@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EventX – Premium Events</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet" />
+
+<!-- BOOTSTRAP 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+/* ===================== GLOBAL ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    color: #111;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===================== NAVBAR ===================== */
+nav {
+    width: 100%;
+    padding: 20px 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 10;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav .logo img {
+    width: 55px;
+}
+
+nav .logo span {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #111;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #0071e3;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding-top: 150px;
+}
+
+.hero-slider {
+    width: 100%;
+    max-width: 1200px;
+    height: 500px;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.hero-slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: 1.2s;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 60px;
+    left: 50px;
+    font-size: 48px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 5px 40px rgba(0,0,0,0.5);
+}
+
+/* Book Demo Button (RIGHT SIDE) */
+.btn-demo {
+    position: absolute;
+    bottom: 25px;
+    right: 50px;
+    padding: 14px 34px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 17px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-demo:hover {
+    transform: scale(1.06);
+    background: rgba(255,255,255,0.3);
+}
+
+/* ===================== BUTTON ===================== */
+.btn {
+    padding: 14px 32px;
+    background: #111;
+    color: #fff;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn:hover {
+    transform: scale(1.03);
+}
+
+/* ===================== SECTIONS ===================== */
+section {
+    padding: 90px 8%;
+}
+
+/* ===================== SERVICES ===================== */
+.services {
+    text-align: center;
+}
+.services h2 {
+    font-size: 42px;
+    margin-bottom: 50px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 40px;
+}
+
+.service-box {
+    background: #f5f5f7;
+    border-radius: 22px;
+    padding: 40px;
+    transition: 0.3s;
+}
+
+.service-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* ===================== ABOUT ===================== */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about img {
+    width: 50%;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.about-text h2 {
+    font-size: 42px;
+}
+
+/* ===================== GALLERY ===================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+.gallery-grid img {
+    width: 100%;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+.gallery-grid img:hover {
+    transform: scale(1.05);
+}
+
+/* ===================== TESTIMONIALS ===================== */
+.testimonials {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.test-title {
+    font-size: 42px;
+    margin-bottom: 50px;
+}
+
+.testimonial-slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slide-track {
+    display: flex;
+    gap: 30px;
+    animation: scroll-left 35s linear infinite;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.testimonial-card {
+    min-width: 280px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+}
+
+.testimonial-card img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* ===================== CONTACT (BOOTSTRAP) ===================== */
+.contact {
+    background: #f5f5f7;
+    border-radius: 30px;
+    padding: 90px 8%;
+}
+
+.card {
+    transition: 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+    background: #111;
+    color: #eee;
+    padding: 50px 8%;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+footer .footer-left img {
+    width: 75px;
+    margin-bottom: 15px;
+}
+
+footer h4 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+footer p,
+footer a {
+    font-size: 15px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+    nav { flex-direction: column; gap: 10px; }
+
+    .hero { padding-top: 120px; }
+    .hero-text { font-size: 28px; left: 25px; }
+
+    .btn-demo {
+        right: 25px;
+        bottom: 30px;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+        <span>EventX</span>
+    </div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Events</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+    <div class="hero-slider">
+
+        <div class="hero-slide active" style="background-image:url('https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg');">
+            <div class="hero-text">We Create Moments</div>
+            <button class="btn-demo">Book a Demo</button>
+        </div>
+
+        <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg');">
+            <div class="hero-text">Luxury Events</div>
+            <button class="btn-demo">Book a Demo</button>
+        </div>
+
+        <div class="hero-slide" style="background-image:url('https://images.pexels.com/photos/1764579/pexels-photo-1764579.jpeg');">
+            <div class="hero-text">Unforgettable Experiences</div>
+            <button class="btn-demo">Book a Demo</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services" class="services">
+    <h2>Our Premium Services</h2>
+
+    <div class="service-grid">
+
+        <div class="service-box">
+            <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg" 
+                 style="width:100%; border-radius:16px; margin-bottom:20px;">
+            <h3>Wedding Planning</h3>
+            <p>Elegant & beautifully curated weddings.</p>
+        </div>
+
+        <div class="service-box">
+            <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg" 
+                 style="width:100%; border-radius:16px; margin-bottom:20px;">
+            <h3>Corporate Events</h3>
+            <p>Professional setups with premium execution.</p>
+        </div>
+
+        <div class="service-box">
+            <img src="https://images.pexels.com/photos/587741/pexels-photo-587741.jpeg" 
+                 style="width:100%; border-radius:16px; margin-bottom:20px;">
+            <h3>Birthday Events</h3>
+            <p>Creative and modern birthday experiences.</p>
+        </div>
+
+        <div class="service-box">
+            <img src="https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg" 
+                 style="width:100%; border-radius:16px; margin-bottom:20px;">
+            <h3>Concerts & Shows</h3>
+            <p>World-class stage, lighting & production.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="about">
+    <img src="https://images.pexels.com/photos/3184396/pexels-photo-3184396.jpeg">
+
+    <div class="about-text">
+        <h2>About EventX</h2>
+        <p>We are specialists in creating premium events with modern aesthetics and flawless execution.</p>
+        <br>
+        <a href="#contact" class="btn">Book Your Event</a>
+    </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery">
+    <h2 style="text-align:center; font-size:42px; margin-bottom:40px;">Our Events</h2>
+
+    <div class="gallery-grid">
+        <img src="https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg">
+        <img src="https://images.pexels.com/photos/3817851/pexels-photo-3817851.jpeg">
+        <img src="https://images.pexels.com/photos/587739/pexels-photo-587739.jpeg">
+        <img src="https://images.pexels.com/photos/3171837/pexels-photo-3171837.jpeg">
+        <img src="https://images.pexels.com/photos/3418582/pexels-photo-3418582.jpeg">
+        <img src="https://images.pexels.com/photos/2349652/pexels-photo-2349652.jpeg">
+    </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials" class="testimonials">
+    <h2 class="test-title">What Our Clients Say</h2>
+
+    <div class="testimonial-slider">
+        <div class="slide-track">
+
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg">
+                <h3>Aravind Kumar</h3>
+                <p>"EventX made our corporate meet absolutely world-class!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg">
+                <h3>Priya Sharma</h3>
+                <p>"Our wedding looked straight out of a movie scene!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg">
+                <h3>David Wilson</h3>
+                <p>"Their attention to detail is unmatched."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg">
+                <h3>Ananya Verma</h3>
+                <p>"Perfect planning and flawless execution."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg">
+                <h3>Rohan Patel</h3>
+                <p>"They made our product launch unforgettable."</p>
+            </div>
+
+            <!-- Duplicate For Smooth Loop -->
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg">
+                <h3>Aravind Kumar</h3>
+                <p>"EventX made our corporate meet absolutely world-class!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg">
+                <h3>Priya Sharma</h3>
+                <p>"Our wedding looked straight out of a movie scene!"</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CONTACT (BOOTSTRAP FORM) ===================== -->
+<section id="contact" class="contact">
+    <div class="container py-5">
+        <h2 class="text-center mb-5" style="font-size:42px;">Contact Us</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card shadow-lg border-0 rounded-4 p-4">
+
+                    <form class="mt-3">
+
+                        <div class="form-floating mb-4">
+                            <input type="text" class="form-control rounded-3" id="nameInput" placeholder="Your Name" required>
+                            <label for="nameInput">Your Name</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input type="email" class="form-control rounded-3" id="emailInput" placeholder="name@example.com" required>
+                            <label for="emailInput">Email Address</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input type="text" class="form-control rounded-3" id="mobileInput" placeholder="9876543210" required>
+                            <label for="mobileInput">Mobile Number</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <textarea class="form-control rounded-3" placeholder="Message" id="messageInput" style="height: 140px"></textarea>
+                            <label for="messageInput">Your Message</label>
+                        </div>
+
+                        <button class="btn w-100 py-3 mt-2" style="background:#111; color:#fff; border-radius:14px;">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+    <div class="footer-container">
+
+        <!-- LEFT LOGO SECTION -->
+        <div class="footer-left">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" style="filter: brightness(0) invert(1);">
+            <p>EventX creates premium unforgettable events with world-class execution and modern designs.</p>
+        </div>
+
+        <!-- CENTER LINKS -->
+        <div>
+            <h4>Useful Links</h4>
+            <a href="#services">Services</a><br>
+            <a href="#about">About Us</a><br>
+            <a href="#testimonials">Testimonials</a><br>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <!-- RIGHT CONTACT -->
+        <div>
+            <h4>Contact Info</h4>
+            <p>Email: support@eventx.com</p>
+            <p>Phone: +91 98765 43210</p>
+            <p>Location: Chennai, India</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:40px; color:#777;">
+        © 2025 EventX. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+/* HERO SLIDER JS */
+let slides = document.querySelectorAll(".hero-slide");
+let index = 0;
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 3500);
+</script>
+
+</body>
+</html>
